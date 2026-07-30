@@ -1,0 +1,48 @@
+{
+  "notes": [
+    "External constants used throughout the analysis.",
+    "Dimensionful quantities are in units of GeV to the appropriate power.",
+    "Unless noted otherwise, values are from the PDG (S. Navas et al., Phys. Rev. D 110, 030001 (2024)).",
+    "CKM entries are from the UTfit website, Summer 2025 SM fit (http://www.utfit.org).",
+    "Decay constants fD, fDs, and fDs/fD are FLAG Nf=2+1+1 averages (FLAG Review 2021, Eur. Phys. J. C 82, 869); fD+ and fDs/fD+ use FNAL/MILC 17 (Phys. Rev. D 98, 074512) directly.",
+    "Vector decay constants fD* and fDs* are from CLQCD (Phys. Rev. D 111, 054504 (2025)); errors combine the published (stat)(sys) in quadrature.",
+    "Axial decay constant fDs1 is for Ds1(2460) from RQCD (Phys. Rev. D 96, 074501 (2017)); error combines the published (stat)(renorm)(FV)(a) in quadrature."
+  ],
+  "mass": {
+    "E"         :  0.00051099895069,
+    "Mu"        :  0.1056583755,
+    "Tau"       :  1.77693,
+
+    "Pi+"       :  0.13957039,
+    "Pi0"       :  0.1349768,
+    "K+"        :  0.493677,
+    "K0"        :  0.497611,
+
+    "Ds"        :  1.96835,
+    "D+"        :  1.86966,
+    "D0"        :  1.86484,
+
+    "D*0"       :  2.00685,
+    "Ds*"       :  2.1122,
+    "Ds1(2460)" :  2.4595,
+    "Ds1(2536)" :  2.53511
+  },
+  "prefactor": {
+    "fDs"     : { "value": 0.2499,  "error": 0.0005  },
+    "fD"      : { "value": 0.2120,  "error": 0.0007  },
+    "fDs/fD"  : { "value": 1.1783,  "error": 0.0016  },
+    "fD+"     : { "value": 0.2127,  "error": 0.0006  },
+    "fDs/fD+" : { "value": 1.1749,  "error": 0.0016  },
+
+    "fD*"     : { "value": 0.2292,  "error": 0.0031  },
+    "fDs*"    : { "value": 0.2691,  "error": 0.0030  },
+    "fDs1"    : { "value": 0.194,   "error": 0.012   },
+
+    "|Vud|"   : { "value": 0.97433, "error": 0.00014 },
+    "|Vus|"   : { "value": 0.22507, "error": 0.00062 },
+    "|Vcs|"   : { "value": 0.97347, "error": 0.00014 },
+    "|Vcd|"   : { "value": 0.22492, "error": 0.00062 },
+
+    "alphaE"  :  0.0072973525643
+  }
+}
