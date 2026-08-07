@@ -1,7 +1,7 @@
 # leptonic-charm
 
 Phenomenology of leptonic and radiative leptonic charm decays, including
-$D_s\to(\tau,\mu)\nu(\gamma)$ and $D\to(\tau,\mu)\nu(\gamma)$.
+$D_s\to\ell\nu(\gamma)$ and $D\to\ell\nu(\gamma)$ with $\ell=\tau,\mu$.
 
 ## Requirements
 
