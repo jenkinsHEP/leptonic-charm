@@ -28,7 +28,7 @@ mass = Import["inputs/constants.json", "RawJSON"]["mass"];
 
 
 
-(* ::Section:: *)
+(* ::Section::Closed:: *)
 (* Analysis helpers *)
 
 
@@ -59,7 +59,7 @@ fitChannel[chan_, q2_, tp_, Mp_, o_, tMax_] :=
 
 
 
-(* ::Section:: *)
+(* ::Section::Closed:: *)
 (* Plot style *)
 
 
@@ -187,7 +187,7 @@ makePlots[fA_, fV_, fa_, fv_, q2_, q2All_, extra_, pQ2_, pZ_] := Module[
 
 
 
-(* ::Section:: *)
+(* ::Section::Closed:: *)
 (* Runners *)
 
 
