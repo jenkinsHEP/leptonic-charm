@@ -8,15 +8,15 @@
     "t0"        -> t0,
     "pole"      -> "none" | "simple" | "blaschke",
     "Mp"        -> Mp,     (* required unless pole = "none" *)
-    "threshold" -> False   (* optional; True enforces df/dz = 0 at z = -1 *)
+    "dFdz0"     -> False   (* optional; True: s-wave / improved BCL, dF/dz = 0 at z = -1 *)
   |>]
 
   BCL: F(q2) = P(q2) * Sum_n a_n phi_n(z)
 
   Basis phi_n(z):
-    threshold False:  z^n
-    threshold True:   z^n - (-1)^(n-K) (n/K) z^K ,  K = nMax+1
-                      (so dF/dz vanishes at the pair threshold z = -1)
+    dFdz0 False:  z^n
+    dFdz0 True:   z^n - (-1)^(n-K) (n/K) z^K ,  K = nMax+1
+                                 (so dF/dz vanishes at the pair threshold z = -1)
 
   Pole options P(q2):
     "none"     -> 1
@@ -54,10 +54,10 @@ t0Sym[tPlus_, q2a_, q2b_] :=
 
 zPower[z_, n_] := If[n == 0, 1., z^n];
 
-(* Free-coefficient basis. With threshold -> True, K = nMax+1 and
-   phi_n(z) = z^n - (-1)^(n-K) (n/K) z^K so df/dz = 0 at z = -1. *)
-bclBasis[z_, n_, nMax_, thresholdQ_] := Module[{K = nMax + 1},
-  If[TrueQ[thresholdQ],
+(* Free-coefficient basis. With dFdz0 -> True, K = nMax+1 and
+   phi_n(z) = z^n - (-1)^(n-K) (n/K) z^K so dF/dz = 0 at z = -1. *)
+bclBasis[z_, n_, nMax_, dFdz0Q_] := Module[{K = nMax + 1},
+  If[TrueQ[dFdz0Q],
     zPower[z, n] - (-1)^(n - K) (n/K) zPower[z, K],
     zPower[z, n]
   ]
@@ -93,7 +93,7 @@ BCLModel[spec_Association] := Module[
    t0 = spec["t0"],
    pole = normalizePole[spec],
    Mp = Lookup[spec, "Mp", Null],
-   thresholdQ = TrueQ @ Lookup[spec, "threshold", False],
+   dFdz0Q = TrueQ @ Lookup[spec, "dFdz0", False],
    basis},
 
   (* validate inputs *)
@@ -109,7 +109,7 @@ BCLModel[spec_Association] := Module[
     Module[{z, P},
       z = zOf[q2, tPlus, t0];
       P = polePrefactor[q2, Mp, tPlus, t0, pole];
-      Table[P bclBasis[z, n, nMax, thresholdQ], {n, 0, nMax}]
+      Table[P bclBasis[z, n, nMax, dFdz0Q], {n, 0, nMax}]
     ]
   ];
   <|
@@ -120,14 +120,14 @@ BCLModel[spec_Association] := Module[
     "t0" -> t0,
     "pole" -> pole,
     "Mp" -> Mp,
-    "threshold" -> thresholdQ
+    "dFdz0" -> dFdz0Q
   |>
 ];
 
 PoleResidue[fit_Association] := Module[
   {Mp = fit["Mp"], tPlus = fit["tPlus"], t0 = fit["t0"],
    nMax = fit["nMax"], pole = fit["pole"],
-   thresholdQ = TrueQ @ Lookup[fit, "threshold", False],
+   dFdz0Q = TrueQ @ Lookup[fit, "dFdz0", False],
    z, phi, r0, dr0, jac, var},
 
   (* validate inputs *)
@@ -138,7 +138,7 @@ PoleResidue[fit_Association] := Module[
 
   (* analytic residue: R = Mp^2 jac r0, r0 = Sum a_n phi_n(z_p);
      jac = 1 (simple) or Blaschke factor *)
-  phi = Table[bclBasis[z, n, nMax, thresholdQ], {n, 0, nMax}];
+  phi = Table[bclBasis[z, n, nMax, dFdz0Q], {n, 0, nMax}];
   If[! VectorQ[phi, NumericQ], Return[$Failed]];
 
   r0 = fit["a"].phi;
