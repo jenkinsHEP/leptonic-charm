@@ -34,7 +34,7 @@ zOf::usage = "zOf[q2, tPlus, t0] conformal map.";
 qOfZ::usage = "qOfZ[z, tPlus, t0] inverse of zOf.";
 t0Sym::usage = "t0Sym[tPlus, q2a, q2b] chooses t0 so that z(q2a)=-z(q2b).";
 BCLModel::usage = "BCLModel[spec] BCL z-expansion model for Chi2LinearFit.";
-PoleResidue::usage = "PoleResidue[fit] lim (Mp^2-q2) F [GeV^2] for pole models.";
+PoleResidue::usage = "PoleResidue[fit] Res_{q2=Mp^2} F = lim (q2-Mp^2) F [GeV^2].";
 HasPole::usage = "HasPole[fit] True if a pole factor is used.";
 
 Begin["`Private`"];
@@ -70,7 +70,7 @@ polePrefactor[q2_, Mp_, tPlus_, t0_, "blaschke"] := Module[
   (1 - zp z)/(zp - z)
 ];
 
-blaschkeUnitlessJac[Mp_, tPlus_] := -4. (tPlus - Mp^2)/Mp^2;
+blaschkeUnitlessJac[Mp_, tPlus_] := 4. (tPlus - Mp^2)/Mp^2;
 
 BCLModel::badpole = "Unknown pole option `1`. Use none, simple, or blaschke.";
 BCLModel::badnmax = "nMax must be a non-negative integer (got `1`).";
@@ -136,8 +136,8 @@ PoleResidue[fit_Association] := Module[
   If[! (NumericQ[z] && Chop[Im[z]] == 0), Return[$Failed]];
   z = Re[z];
 
-  (* analytic residue: R = Mp^2 jac r0, r0 = Sum a_n phi_n(z_p);
-     jac = 1 (simple) or Blaschke factor *)
+  (* Res_{q2=Mp^2} F = lim (q2-Mp^2) F = Mp^2 jac r0, r0 = Sum a_n phi_n(z_p).
+     jac = -1 (simple pole 1/(1-q2/Mp^2)) or Blaschke dq2 Jacobian. *)
   phi = Table[bclBasis[z, n, nMax, dFdz0Q], {n, 0, nMax}];
   If[! VectorQ[phi, NumericQ], Return[$Failed]];
 
@@ -148,7 +148,7 @@ PoleResidue[fit_Association] := Module[
   ];
   dr0 = Sqrt[Re[var]];
   jac = Switch[pole,
-    "simple", 1.,
+    "simple", -1.,
     "blaschke", blaschkeUnitlessJac[Mp, tPlus],
     _, Return[$Failed]
   ];
